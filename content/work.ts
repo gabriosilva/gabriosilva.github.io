@@ -35,7 +35,7 @@ export const GROUPS: { id: WorkGroup; title: string; blurb?: string }[] = [
     id: 'university',
     title: 'University projects',
     blurb:
-      'Team projects built for industry partners during my Computer Science degree at Inteli. Each term ended with a working product. The repositories are forks of the originals published by Inteli, and their READMEs are in Portuguese.',
+      'Team projects built for industry partners during my Computer Science degree at Inteli. Each term ended with a working product.',
   },
 ];
 
@@ -140,16 +140,29 @@ export const WORK: WorkItem[] = [
     org: 'Independent, with one other developer',
     period: '2024 – 2025',
     summary:
-      'Built and ran the app for about a year. Around 100 people signed up.',
+      'WhatsApp-first AI nutrition assistant built and operated for about a year with around 100 users. Combines stateful LangGraph agents, pgvector RAG, and linear-programming meal optimization.',
     drawing: 'nutrition',
+    highlights: [
+      'Built the WhatsApp backend with LangGraph (PostgreSQL checkpointing), an error-aware tool router, and a separate memory manager keeping emotional context distinct from meal-edit state.',
+      'Combined OpenAI embeddings + pgvector RAG over the Brazilian TACO nutrition database with a PuLP linear-programming optimizer for macro-constrained meal plans.',
+      'Ran in production on AWS ECS with FastAPI, WhatsApp Business Cloud API webhooks, Stripe subscriptions, and Langfuse observability.',
+    ],
     stack: [
-      'Next.js',
       'FastAPI',
       'LangGraph',
-      'PostgreSQL (RAG)',
+      'PostgreSQL (pgvector)',
+      'PuLP',
+      'Next.js',
+      'WhatsApp Cloud API',
+      'Stripe',
       'AWS',
       'Terraform',
-      'GitHub Actions',
+    ],
+    links: [
+      {
+        label: 'Backend repository',
+        href: 'https://github.com/gabriosilva/nutri-agent-engine',
+      },
     ],
   },
   {
@@ -162,12 +175,6 @@ export const WORK: WorkItem[] = [
       'An agent (PPO) that learns how much of a spot purchase to match against a forward sale, in synthetic fixed income.',
     drawing: 'rl',
     stack: ['Python', 'PPO'],
-    links: [
-      {
-        label: 'Repository',
-        href: 'https://github.com/gabriosilva/rl-trade-matching',
-      },
-    ],
   },
   {
     slug: 'therapy-language-compiler',
@@ -179,12 +186,6 @@ export const WORK: WorkItem[] = [
       'A small language, compiler and desktop IDE used to create therapy activities for a sensory mat.',
     drawing: 'compiler',
     stack: ['Python', 'Electron', 'React'],
-    links: [
-      {
-        label: 'Repository',
-        href: 'https://github.com/gabriosilva/therapy-language-compiler',
-      },
-    ],
   },
   {
     slug: 'flightwise-route-planner',
@@ -195,12 +196,6 @@ export const WORK: WorkItem[] = [
     summary: 'Plans low-altitude flight routes over terrain.',
     drawing: 'flight',
     stack: ['Java', 'Spring Boot', 'Neo4j', 'A*'],
-    links: [
-      {
-        label: 'Repository',
-        href: 'https://github.com/gabriosilva/flightwise-route-planner',
-      },
-    ],
   },
   {
     slug: 'paper-roll-cutting-optimiser',
@@ -212,12 +207,6 @@ export const WORK: WorkItem[] = [
       'Plans how to cut large paper rolls to fill orders with minimal waste.',
     drawing: 'paper',
     stack: ['Java'],
-    links: [
-      {
-        label: 'Repository',
-        href: 'https://github.com/gabriosilva/paper-roll-cutting-optimiser',
-      },
-    ],
   },
   {
     slug: 'traffic-spike-aws-architecture',
@@ -229,12 +218,6 @@ export const WORK: WorkItem[] = [
       'AWS architecture for a web app that gets sudden bursts of visitors from TV advertising.',
     drawing: 'spike',
     stack: ['AWS'],
-    links: [
-      {
-        label: 'Repository',
-        href: 'https://github.com/gabriosilva/traffic-spike-aws-architecture',
-      },
-    ],
   },
   {
     slug: 'field-segmentation-unet',
@@ -246,12 +229,6 @@ export const WORK: WorkItem[] = [
       'Computer vision models that outline cultivated fields and estimate their area.',
     drawing: 'field',
     stack: ['Python', 'U-Net', 'ResUNet'],
-    links: [
-      {
-        label: 'Repository',
-        href: 'https://github.com/gabriosilva/field-segmentation-unet',
-      },
-    ],
   },
   {
     slug: 'support-chatbot-rag',
@@ -263,12 +240,6 @@ export const WORK: WorkItem[] = [
       'Intent classification plus retrieval-augmented answers for support questions.',
     drawing: 'chatbot',
     stack: ['Python', 'RAG', 'LLaMA'],
-    links: [
-      {
-        label: 'Repository',
-        href: 'https://github.com/gabriosilva/support-chatbot-rag',
-      },
-    ],
   },
   {
     slug: 'greenhouse-iot-esp32',
@@ -279,7 +250,7 @@ export const WORK: WorkItem[] = [
     summary:
       'ESP32 firmware and apps that track temperature and humidity in eucalyptus nurseries.',
     drawing: 'greenhouse',
-    stack: ['C++', 'ESP32', 'React Native'],
+    stack: ['C++', 'ESP32', 'Ionic', 'Capacitor'],
     links: [
       {
         label: 'Repository',
@@ -297,12 +268,6 @@ export const WORK: WorkItem[] = [
       'A questionnaire and dashboard that show school leaders their strengths and gaps.',
     drawing: 'radar',
     stack: ['JavaScript', 'Node.js'],
-    links: [
-      {
-        label: 'Repository',
-        href: 'https://github.com/gabriosilva/school-management-dashboard',
-      },
-    ],
   },
   {
     slug: 'tv-audience-forecast',
@@ -314,12 +279,6 @@ export const WORK: WorkItem[] = [
       'A model that predicts TV audience by time slot, with a site to explore the forecasts.',
     drawing: 'forecast',
     stack: ['Python', 'React'],
-    links: [
-      {
-        label: 'Repository',
-        href: 'https://github.com/gabriosilva/tv-audience-forecast',
-      },
-    ],
   },
 ];
 
