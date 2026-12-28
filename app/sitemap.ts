@@ -5,8 +5,8 @@ import { SITE } from '@/content/site';
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const latest = ENTRIES[0]?.date ?? new Date().toISOString().slice(0, 10);
-  const page = (path: string, priority: number, lastModified = latest) => ({
+  // Omit lastmod for pages without a known revision date.
+  const page = (path: string, priority: number, lastModified?: string) => ({
     url: `${SITE.url}${path}`,
     priority,
     lastModified,
@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/field-notes/', 0.7),
     page('/experiments/', 0.5),
     ...ENTRIES.filter((e) => !e.demo).map((e) =>
-      page(`/field-notes/${e.slug}/`, 0.5, e.date),
+      page(`/field-notes/${e.slug}/`, 0.5, e.updated ?? e.date),
     ),
   ];
 }

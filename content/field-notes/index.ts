@@ -13,6 +13,7 @@ export type Entry = {
   slug: string;
   title: string;
   date: string; // YYYY-MM-DD
+  updated?: string; // YYYY-MM-DD of the last significant revision
   kind: EntryKind;
   summary: string;
   /** Set for you on every entry in EXAMPLES; never write it by hand. */
@@ -42,6 +43,7 @@ const PUBLISHED: Entry[] = [
     slug: 'things-that-make-me-feel-human',
     title: 'Things that make me feel human',
     date: '2026-11-23',
+    updated: '2026-12-28',
     kind: 'Note',
     summary: 'A list of things that make me feel alive, and human.',
     art: 'none',

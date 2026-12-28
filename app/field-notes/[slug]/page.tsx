@@ -21,6 +21,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     path: `/field-notes/${entry.slug}/`,
     type: 'article',
     publishedTime: entry.date,
+    modifiedTime: entry.updated,
     // Placeholder entries stay out of search results until replaced.
     noindex: entry.demo,
     image: {

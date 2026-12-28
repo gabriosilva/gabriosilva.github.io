@@ -37,7 +37,14 @@ export function Postit({
 }: Place & { children: ReactNode; color?: 'yellow' | 'pink' | 'blue' | 'green' }) {
   const p = place({ tilt, ...at });
   return (
-    <div className={`${p.className} postit postit-${color}`} style={p.style}>
+    <div
+      className={`${p.className} postit postit-${color} liftable`}
+      style={p.style}
+      data-lift="postit"
+      role="button"
+      aria-haspopup="dialog"
+      tabIndex={0}
+    >
       <span className="postit-lift" aria-hidden="true" />
       <div className="postit-paper">
         <div className="postit-text">{children}</div>
@@ -200,7 +207,14 @@ export function Glued({
     wear ?? [...src].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261) % 4;
   return (
     <figure
-      className={`${p.className} glued${aged === 'light' ? ' glued-light' : ''}${cutout ? ' glued-cutout' : ''}`}
+      className={`${p.className} glued${aged === 'light' ? ' glued-light' : ''}${cutout ? ' glued-cutout' : ''} liftable`}
+      data-lift={cutout ? 'cutout' : 'print'}
+      role="button"
+      aria-haspopup="dialog"
+      aria-label={alt}
+      data-shape={cutout ? src : undefined}
+      data-plastic={plastic ? '' : undefined}
+      tabIndex={0}
       style={p.style}
       data-wear={worn}
     >

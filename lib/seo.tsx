@@ -23,6 +23,7 @@ export function pageMeta({
   path,
   type = 'website',
   publishedTime,
+  modifiedTime,
   absoluteTitle = false,
   noindex = false,
   image,
@@ -32,6 +33,7 @@ export function pageMeta({
   path: string;
   type?: 'website' | 'article' | 'profile';
   publishedTime?: string;
+  modifiedTime?: string;
   absoluteTitle?: boolean;
   noindex?: boolean;
   image?: { url: string; width: number; height: number; alt: string };
@@ -43,6 +45,7 @@ export function pageMeta({
       ? {
           type: 'article' as const,
           publishedTime,
+          modifiedTime,
           authors: [SITE.url],
         }
       : type === 'profile'
@@ -248,7 +251,7 @@ export const entryJsonLd = (e: Entry) =>
       headline: e.title,
       description: e.summary,
       datePublished: e.date,
-      dateModified: e.date,
+      dateModified: e.updated ?? e.date,
       inLanguage: 'en',
       genre: e.kind,
       image: e.image

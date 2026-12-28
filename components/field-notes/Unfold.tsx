@@ -11,6 +11,7 @@ import {
 } from 'react';
 import { hand } from '@/lib/hand-font';
 import { paperRenderer, type PanelSpec } from '@/lib/paper-shader';
+import Lift from './Lift';
 
 // Opening: each crease lets go a little after the one above it, while the
 // rest of the folded stack still hangs from it.
@@ -219,7 +220,6 @@ export default function Unfold({
           panelEls.current[i] = node;
         }}
         className={`unfold-panel unfold-sheet ${i % 2 ? 'is-mountain' : 'is-valley'}`}
-        aria-hidden={phase === 'open' ? undefined : true}
       >
         <canvas className="unfold-paper" aria-hidden="true" />
         <canvas className="unfold-paper is-back" aria-hidden="true" />
@@ -252,11 +252,14 @@ export default function Unfold({
         <canvas className="unfold-paper" aria-hidden="true" />
         <span className="unfold-label">{label}</span>
         <span className="unfold-hint meta" aria-hidden="true">
-          open ↓
+          {phase === 'open' ? 'tap a photo or sticky note to lift it' : 'open ↓'}
         </span>
       </button>
       <div className="unfold-edges" aria-hidden="true" />
-      <div className="unfold-chain">{panel(0)}</div>
+      <div className="unfold-chain" inert={phase === 'opening' || phase === 'closing'}>
+        {panel(0)}
+      </div>
+      <Lift root={root} enabled={phase === 'open'} />
       <button
         type="button"
         className="unfold-back meta"
