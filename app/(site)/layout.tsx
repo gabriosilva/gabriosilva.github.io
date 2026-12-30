@@ -36,8 +36,9 @@ export default function SiteLayout({
         <script
           dangerouslySetInnerHTML={{
             // The hour people left it in, and the back button: it has to be ours
-            // before the framework starts listening, or it would reload.
-            __html: `try{if(sessionStorage.hour==='night')document.body.classList.add('dark')}catch(e){}addEventListener('popstate',function(e){if(window.onWalkBack){e.stopImmediatePropagation();window.onWalkBack()}})`,
+            // before the framework starts listening, or it would reload. Also
+            // whether this browser subscribed, or came from one of the emails.
+            __html: `try{if(sessionStorage.hour==='night')document.body.classList.add('dark')}catch(e){}try{if(/[?&]reader\\b/.test(location.search))localStorage.subscribed='1';if(localStorage.subscribed)document.body.classList.add('subscribed')}catch(e){}addEventListener('popstate',function(e){if(window.onWalkBack){e.stopImmediatePropagation();window.onWalkBack()}})`,
           }}
         />
         <Analytics />

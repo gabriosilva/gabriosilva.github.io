@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Shell from '@/components/site/Shell';
+import Subscribe from '@/components/site/Subscribe';
 import { Wheel } from '@/components/site/marks';
 import { Heading, Next, Print } from '@/components/site/notes';
 import { getEntry } from '@/content/field-notes';
@@ -73,6 +74,7 @@ export default function Page() {
             ))}
           </section>
         </article>
+        <Subscribe from="human" />
         <Next slug="new-york" />
       </Shell>
     </>

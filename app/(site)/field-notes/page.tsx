@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Shell from '@/components/site/Shell';
+import Subscribe from '@/components/site/Subscribe';
 import { Arrow } from '@/components/site/marks';
 import { Beside, When, pathOf, titleOf } from '@/components/site/notes';
 import { VISIBLE } from '@/content/field-notes';
@@ -20,6 +21,7 @@ export default function FieldNotesPage() {
         <h1 className="section-title">
           Field <em>notes</em>
         </h1>
+        <Subscribe from="list" />
         {VISIBLE.map((entry) => (
           <a key={entry.slug} className="entry" href={pathOf(entry)}>
             <When entry={entry} />

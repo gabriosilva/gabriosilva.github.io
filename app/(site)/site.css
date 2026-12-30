@@ -1085,3 +1085,212 @@ body.dark:not(.on) #hour {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+/* Hearing about new notes */
+.subscribe {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 8%;
+  align-items: start;
+  border-top: 1px solid var(--rule);
+  padding: 38px 0 0;
+}
+.subscribe .ask {
+  margin: 0;
+  max-width: 11em;
+  font-size: clamp(26px, 2.4vw, 34px);
+  font-weight: 460;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+article + .subscribe {
+  margin-top: clamp(56px, 7vw, 100px);
+}
+.subscribe + .next {
+  margin-top: 38px;
+}
+.subscribe .line {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-bottom: 1px solid var(--ink);
+}
+.subscribe input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+}
+.subscribe input::placeholder {
+  color: var(--ink);
+  font-style: italic;
+  opacity: 0.62;
+}
+.subscribe .line:has(input:focus-visible) {
+  box-shadow: 0 1px var(--ink);
+}
+.subscribe button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font:
+    15px/1.48 S,
+    sans-serif;
+}
+.subscribe small {
+  display: block;
+  margin-top: 12px;
+}
+.subscribe small a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.subscribe.done button {
+  visibility: hidden;
+}
+/* The line itself has flown away. */
+.subscribe.done .line {
+  border-color: transparent;
+  box-shadow: none;
+}
+.subscribe.done input {
+  font-style: italic;
+  animation: thanks 0.9s 0.5s both;
+}
+@keyframes thanks {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .subscribe.done input {
+    animation: none;
+  }
+}
+.subscribe .trap {
+  position: absolute;
+  left: -9999px;
+}
+@media (max-width: 735px) {
+  .subscribe {
+    display: block;
+    padding-top: 26px;
+  }
+  .subscribe .line {
+    margin-top: 14px;
+  }
+}
+/* On the list of notes it is one more row, in the same columns. */
+.section-title + .subscribe {
+  grid-template-columns: 22% 60%;
+  column-gap: 0;
+  align-items: center;
+  padding: 26px 0;
+}
+.section-title + .subscribe .ask {
+  max-width: 8.6em;
+  font-size: 23px;
+  letter-spacing: -0.02em;
+}
+/* A few of the court’s birds, resting on the line above. */
+.subscribe {
+  position: relative;
+}
+.flock {
+  position: absolute;
+  right: 3%;
+  bottom: 100%;
+  width: 172px;
+  height: 38px;
+  overflow: visible;
+  pointer-events: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  fill: var(--ink);
+}
+.flock .hollow {
+  fill: var(--paper);
+}
+.subscribe.done .flock {
+  visibility: hidden;
+}
+/* One of them prefers the arrow. */
+.perch {
+  position: relative;
+  display: inline-flex;
+  margin-left: 4px;
+}
+.perch .arrow {
+  margin: 0;
+  width: 26px;
+  height: 12px;
+  max-width: none;
+}
+.rider {
+  position: absolute;
+  left: -2.5px;
+  bottom: 6.4px;
+  width: 18px;
+  height: 11.68px;
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  fill: var(--ink);
+}
+/* Whoever subscribed is not asked again. */
+.subscribed .subscribe:not(.done),
+.listed {
+  display: none;
+}
+body.subscribed:has(nav [href='/field-notes/'][aria-current]) .listed {
+  display: block;
+  margin: 0;
+}
+.listed button {
+  display: inline;
+  min-height: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .subscribe.done .flock {
+    visibility: visible;
+  }
+}
+@media (max-width: 735px) {
+  .section-title + .subscribe {
+    padding: 22px 0 24px;
+  }
+  .section-title + .subscribe .ask {
+    max-width: none;
+  }
+  .section-title + .subscribe .line {
+    margin-top: 4px;
+  }
+  .subscribe .line {
+    gap: 9px;
+  }
+  .flock {
+    right: 0;
+    width: 140px;
+    height: 31px;
+  }
+}
+footer a {
+  white-space: nowrap;
+}
+@media (max-width: 735px) {
+  .subscribed footer {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+}

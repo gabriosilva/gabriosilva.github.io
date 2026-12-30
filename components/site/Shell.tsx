@@ -96,6 +96,13 @@ export default function Shell({
             LinkedIn <Arrow to="out" />
           </a>
         </div>
+        {/* Only where this browser has already subscribed. */}
+        <p className="listed">
+          You’re on the list.{' '}
+          <button type="button" data-another>
+            Use another email
+          </button>
+        </p>
       </footer>
       {page && <Engine />}
     </>
