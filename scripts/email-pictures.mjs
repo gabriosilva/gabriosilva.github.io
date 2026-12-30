@@ -1,12 +1,12 @@
 // Draws the pictures for the emails into public/email: eight places along a
-// line, eight choices for each, and the signature. Run it after changing one:
+// line, eight choices for each, the signature, and a place for each note from
+// email-places.mjs. Run it after changing one:
 //   node scripts/email-pictures.mjs
 import { mkdir } from 'node:fs/promises';
 import sharp from 'sharp';
 import { RESTING_BIRD } from '../components/site/bird.js';
+import { INK, NOTES, PAPER } from './email-places.mjs';
 
-const INK = '#252420';
-const PAPER = '#f7f4ea';
 const FLYING = 'M-7 -2Q-2 -3 0 1Q2 -4 6 -4';
 
 // Everything has an edge of paper, which only shows where an inbox is dark.
@@ -117,6 +117,9 @@ const save = (name, [x, y, w, h], width, inside) =>
 await mkdir('public/email', { recursive: true });
 await Promise.all([
   save('gabrio', [-6, -28, 340, 130], 114, signature),
+  ...Object.entries(NOTES).map(([name, place]) =>
+    save(`note-${name}`, [0, 0, 512, 96], 512, place),
+  ),
   ...PLACES.flatMap((choices, i) =>
     choices.map((drawing, j) =>
       save(`${i + 1}${'abcdefgh'[j]}`, [0, 0, 64, 96], 64, drawing),
