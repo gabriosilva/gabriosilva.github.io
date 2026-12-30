@@ -16,15 +16,26 @@ Every field note is one MDX file: Markdown, plus a few building blocks you can d
   summary: 'One sentence for the field-notes card and search results.',
   art: 'none',               // small picture on the card: pulse · ramp · window · spread · none
   experiment: undefined,     // name it to list the entry under Experiments
-  load: () => import('./morning-light-on-the-tracks.mdx'),
 },
 ```
 
-3. Put images and audio in `public/field-notes/<slug>/` and refer to them as `/field-notes/<slug>/photo.jpg`.
+3. Add its file to `PUBLISHED` in `content/field-notes/load.ts`:
+
+```ts
+'morning-light-on-the-tracks': () => import('./morning-light-on-the-tracks.mdx'),
+```
+
+4. Put images and audio in `public/field-notes/<slug>/` and refer to them as `/field-notes/<slug>/photo.jpg`.
 
 The share preview (`/og/<slug>.png`) is made for you at build time from the title, kind and date, with the entry's `image` if it has one. The build fetches the fonts for it from Google Fonts; offline it falls back to a plain font.
 
 Run `npm run dev` and open http://localhost:3000/field-notes/<slug>/.
+
+## Where an entry appears
+
+An entry added this way is listed on the home page and in Field notes, and its page uses the site's earlier layout. The two current notes each have a page of their own, in `app/(site)/field-notes/<slug>/page.tsx`, and are marked `composed` in the index. To give a new note one, copy one of those folders, mark the entry `composed`, and add its address to `components/site/court/paths.js` so its title flies like the others.
+
+An entry marked `hidden` keeps its address, but is not listed, and search engines are asked to leave it out. That is how the experiments are kept.
 
 ## Examples to copy from
 

@@ -3,7 +3,7 @@ export const SITE = {
   url: 'https://gabriolina.com',
   role: 'Software Engineer',
   description:
-    'Gabrio Lina, software engineer at Morgan Stanley in São Paulo, working on trade allocation, payments and digital signing. Work, field notes and interactive experiments.',
+    'Gabrio Lina is a software engineer at Morgan Stanley in São Paulo, and likes exploring stuff. Work, field notes, photographs and a little piano.',
   /** A plain factual summary, used for search engines and AI assistants. */
   bio: 'Gabrio Lina is a software engineer at Morgan Stanley in São Paulo, Brazil, building software for trade allocation, payments and digital signing in Java, C# and Angular with global teams. He previously worked in electronic trading at BTG Pactual and in site reliability at Descomplica, won the Adapta AI Challenge 2025 (Brazil’s largest generative AI hackathon), and holds a BSc in Computer Science from Inteli. Before software, he made films. He is open to relocation.',
   location: 'São Paulo, Brazil',

@@ -1,10 +1,9 @@
 // The field notes' table of contents. To add an entry:
 // 1. write content/field-notes/<slug>.mdx
 // 2. add it to PUBLISHED below (newest first)
+// 3. add its file to load.ts, next to this one
 // Examples to copy from live in EXAMPLES and only show up in development.
 // See WRITING.md for the blocks you can use inside an entry.
-
-import type { ComponentType } from 'react';
 
 export type EntryKind =
   'Note' | 'Essay' | 'Study' | 'Visual' | 'Travel' | 'Spread' | 'Project';
@@ -16,6 +15,8 @@ export type Entry = {
   updated?: string; // YYYY-MM-DD of the last significant revision
   kind: EntryKind;
   summary: string;
+  /** For search results, when the summary says too little on its own. */
+  description?: string;
   /** Set for you on every entry in EXAMPLES; never write it by hand. */
   demo?: boolean;
   /** Which small picture to show on the field-notes card. */
@@ -24,7 +25,10 @@ export type Entry = {
   image?: { src: string; alt: string; width: number; height: number };
   /** The entry contains something to play with; listed under Experiments. */
   experiment?: string;
-  load: () => Promise<{ default: ComponentType }>;
+  /** Has a page of its own in app/(site)/field-notes. */
+  composed?: boolean;
+  /** Still at its address, but not listed anywhere or offered to search. */
+  hidden?: boolean;
 };
 
 /**
@@ -43,26 +47,30 @@ const PUBLISHED: Entry[] = [
     slug: 'things-that-make-me-feel-human',
     title: 'Things that make me feel human',
     date: '2026-11-23',
-    updated: '2026-12-28',
+    updated: '2026-12-29',
+    composed: true,
     kind: 'Note',
     summary: 'A list of things that make me feel alive, and human.',
+    description:
+      'Playing piano, breaking things apart, little dogs and drawing. A short note by Gabrio Lina, with a recording of Second Improvisation.',
     art: 'none',
-    load: () => import('./things-that-make-me-feel-human.mdx'),
   },
   {
     slug: 'a-tree-from-one-rule',
     title: 'A tree from one rule',
     date: '2026-11-15',
+    hidden: true,
     kind: 'Study',
     summary: 'A little experiment with trees.',
     art: 'tree',
     experiment: 'A fractal tree',
-    load: () => import('./a-tree-from-one-rule.mdx'),
   },
   {
     slug: 'new-york',
     title: 'New York',
     date: '2026-11-14',
+    updated: '2026-12-29',
+    composed: true,
     kind: 'Travel',
     summary:
       'A few pictures from a recent trip to NYC, in the order they happened: Times Square on the first night, streets by day, and the skyline after dark.',
@@ -74,14 +82,13 @@ const PUBLISHED: Entry[] = [
     },
     art: 'ferry',
     experiment: 'A ferry across the East River',
-    load: () => import('./new-york.mdx'),
   },
 ];
 
 /**
  * Examples of each kind of entry, to copy from when writing a new one. They
- * only exist while SHOW_DEMOS is true: the imports sit inside the condition,
- * so a production build never bundles them. To publish one, move it up into
+ * only exist while SHOW_DEMOS is true, here and in load.ts, so a production
+ * build never bundles them. To publish one, move it up into
  * PUBLISHED (and rewrite its text in your own voice).
  */
 const EXAMPLES: Entry[] = SHOW_DEMOS
@@ -95,7 +102,6 @@ const EXAMPLES: Entry[] = SHOW_DEMOS
           'A sketch that answers its own question, if you let the ball go.',
         art: 'ramp',
         experiment: 'Ball, ramp and block',
-        load: () => import('./will-it-clear.mdx'),
       },
       {
         slug: 'a-few-connections',
@@ -105,7 +111,6 @@ const EXAMPLES: Entry[] = SHOW_DEMOS
         summary: 'How a pause at each stop changes the route a signal takes.',
         art: 'pulse',
         experiment: 'Pulses and connections',
-        load: () => import('./a-few-connections.mdx'),
       },
       {
         slug: 'a-window-a-little-light',
@@ -116,7 +121,6 @@ const EXAMPLES: Entry[] = SHOW_DEMOS
           'An illustrated fragment. Move the light; notice what stays the same.',
         art: 'window',
         experiment: 'Light through a window',
-        load: () => import('./a-window-a-little-light.mdx'),
       },
       {
         slug: 'a-page-from-the-field',
@@ -126,7 +130,6 @@ const EXAMPLES: Entry[] = SHOW_DEMOS
         summary:
           'What a field-notebook spread looks like here: pieces placed by hand, responding when touched.',
         art: 'spread',
-        load: () => import('./a-page-from-the-field.mdx'),
       },
       {
         slug: 'a-note-can-be-this-short',
@@ -135,7 +138,6 @@ const EXAMPLES: Entry[] = SHOW_DEMOS
         kind: 'Note',
         summary: 'One observation, a question, nothing else.',
         art: 'none',
-        load: () => import('./a-note-can-be-this-short.mdx'),
       },
     ]
   : [];
@@ -144,6 +146,9 @@ export const ENTRIES: Entry[] = [
   ...PUBLISHED,
   ...EXAMPLES.map((e) => ({ ...e, demo: true })),
 ].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+
+/** What the site lists, and what search engines and feeds are told about. */
+export const VISIBLE = ENTRIES.filter((e) => !e.demo && !e.hidden);
 
 export const getEntry = (slug: string) => ENTRIES.find((e) => e.slug === slug);
 

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ENTRIES, formatDate, getEntry } from '@/content/field-notes';
+import { LOAD } from '@/content/field-notes/load';
 import { JsonLd, entryJsonLd, pageMeta } from '@/lib/seo';
 
 type Params = { params: Promise<{ slug: string }> };
@@ -9,7 +10,8 @@ type Params = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return ENTRIES.map((e) => ({ slug: e.slug }));
+  // The notes with a page of their own live in app/(site)/field-notes.
+  return ENTRIES.filter((e) => !e.composed).map((e) => ({ slug: e.slug }));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
@@ -23,7 +25,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     publishedTime: entry.date,
     modifiedTime: entry.updated,
     // Placeholder entries stay out of search results until replaced.
-    noindex: entry.demo,
+    noindex: entry.demo || entry.hidden,
     image: {
       url: `/og/${entry.slug}.png`,
       width: 1200,
@@ -36,7 +38,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function EntryPage({ params }: Params) {
   const entry = getEntry((await params).slug);
   if (!entry) notFound();
-  const { default: Body } = await entry.load();
+  const { default: Body } = await LOAD[entry.slug]();
   const index = ENTRIES.indexOf(entry);
   const newer = ENTRIES[index - 1];
   const older = ENTRIES[index + 1];

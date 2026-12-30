@@ -1,4 +1,4 @@
-import { ENTRIES } from '@/content/field-notes';
+import { VISIBLE } from '@/content/field-notes';
 import { SITE } from '@/content/site';
 import { GROUPS, WORK } from '@/content/work';
 import { AWARDS } from '@/lib/seo';
@@ -26,12 +26,12 @@ export function GET() {
     ].join('\n');
   }).join('\n');
 
-  const notes = ENTRIES.filter((e) => !e.demo);
+  const notes = VISIBLE;
   const body = `# ${SITE.name}
 
 > ${SITE.bio}
 
-This is Gabrio Lina's personal site: his work, his field notes, and small interactive experiments. Contact is through LinkedIn.
+This is Gabrio Lina's personal site: his work, his field notes, and a recording of him playing the piano. Contact is through LinkedIn.
 
 - Location: ${SITE.location} (open to relocation)
 - LinkedIn: ${SITE.links.linkedin}
@@ -43,8 +43,7 @@ This is Gabrio Lina's personal site: his work, his field notes, and small intera
 - [Home](${SITE.url}/)
 - [Work](${SITE.url}/work/): every role and project, with what he did and the tools used
 - [About](${SITE.url}/about/): background, awards, skills and contact
-- [Field notes](${SITE.url}/field-notes/): notes, studies and pictures
-- [Experiments](${SITE.url}/experiments/): interactive models
+- [Field notes](${SITE.url}/field-notes/): notes, photographs and a piano recording
 
 ## Work
 

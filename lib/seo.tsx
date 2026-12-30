@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { Entry } from '@/content/field-notes';
+import { NEW_YORK } from '@/content/new-york';
 import { SITE } from '@/content/site';
 import { GROUPS, WORK } from '@/content/work';
 
@@ -11,6 +12,74 @@ const OG_IMAGE = {
   width: 1200,
   height: 630,
   alt: `${SITE.name} — ${SITE.role}`,
+};
+
+/** What every page starts from. */
+export const siteMeta: Metadata = {
+  metadataBase: new URL(SITE.url),
+  title: {
+    default: `${SITE.name} — ${SITE.role}`,
+    template: `%s · ${SITE.name}`,
+  },
+  description: SITE.description,
+  authors: [{ name: SITE.name, url: SITE.url }],
+  alternates: {
+    canonical: '/',
+    types: {
+      'application/rss+xml': [
+        { url: '/field-notes/feed.xml', title: `${SITE.name} — Field notes` },
+      ],
+    },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  category: 'technology',
+  keywords: [
+    'Gabrio Lina',
+    'software engineer',
+    'Morgan Stanley',
+    'São Paulo',
+    'Java',
+    'Spring Boot',
+    'Angular',
+    'backend engineer',
+    'full-stack engineer',
+    'AI agents',
+  ],
+  openGraph: {
+    type: 'website',
+    siteName: SITE.name,
+    title: SITE.name,
+    description: SITE.description,
+    url: SITE.url,
+    locale: 'en_GB',
+    images: [
+      {
+        url: '/og.png',
+        width: 1200,
+        height: 630,
+        alt: `${SITE.name} — ${SITE.role}`,
+      },
+    ],
+  },
+  twitter: { card: 'summary_large_image' },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
+      { url: '/favicon-16x16.png', type: 'image/png', sizes: '16x16' },
+      { url: '/favicon-32x32.png', type: 'image/png', sizes: '32x32' },
+      { url: '/favicons/03A.svg', type: 'image/svg+xml', sizes: 'any' },
+    ],
+    apple: '/apple-touch-icon.png',
+  },
 };
 
 export const PERSON_ID = `${SITE.url}/#person`;
@@ -81,12 +150,61 @@ export function pageMeta({
   };
 }
 
+const CREDIT = {
+  creator: { '@type': 'Person', '@id': PERSON_ID, name: SITE.name },
+  creditText: SITE.name,
+  copyrightNotice: `© 2026 ${SITE.name}`,
+  license: `${SITE.url}/about/#photos`,
+  acquireLicensePage: `${SITE.url}/about/#photos`,
+};
+
+export const entryMeta = (entry: Entry) =>
+  pageMeta({
+    title: entry.title,
+    description: entry.description ?? entry.summary,
+    path: `/field-notes/${entry.slug}/`,
+    type: 'article',
+    publishedTime: entry.date,
+    modifiedTime: entry.updated,
+    image: {
+      url: `/og/${entry.slug}.png`,
+      width: 1200,
+      height: 630,
+      alt: entry.image?.alt ?? entry.title,
+    },
+  });
+
+/** The photographs in an entry, with what an image search needs to credit them. */
+export const imagesOf = (slug: string) =>
+  slug !== 'new-york'
+    ? []
+    : NEW_YORK.map((photo) => ({
+        '@type': 'ImageObject',
+        url: `${SITE.url}/field-notes/new-york/${photo.id}-large.jpg`,
+        contentUrl: `${SITE.url}/field-notes/new-york/${photo.id}-large.jpg`,
+        width: photo.width,
+        height: photo.height,
+        name: photo.caption,
+        caption: photo.alt,
+        ...CREDIT,
+      }));
+
 export const AWARDS = [
   '1st place, Adapta AI Challenge 2025',
   '1st place, Hackatour Cataratas 2023',
   '2nd place, Brasa Hacks 2022',
   'Finalist, VCIC Brasil',
 ];
+
+const RECORDING = {
+  '@type': 'AudioObject',
+  name: 'Second Improvisation',
+  description: 'An improvisation on the piano by Gabrio Lina.',
+  contentUrl: `${SITE.url}/audio/second-improvisation.m4a`,
+  encodingFormat: 'audio/mp4',
+  duration: 'PT7M51S',
+  creator: { '@id': PERSON_ID },
+};
 
 export function person() {
   return {
@@ -225,8 +343,7 @@ export const fieldNotesJsonLd = (entries: Entry[]) =>
       '@id': `${SITE.url}/field-notes/`,
       url: `${SITE.url}/field-notes/`,
       name: `Field notes · ${SITE.name}`,
-      description:
-        'Notes, studies with interactive models, pictures and arranged pages by Gabrio Lina.',
+      description: 'Notes, photographs and a piano recording by Gabrio Lina.',
       author: { '@id': PERSON_ID },
       isPartOf: { '@id': WEBSITE_ID },
       blogPost: entries
@@ -249,29 +366,20 @@ export const entryJsonLd = (e: Entry) =>
       url: `${SITE.url}/field-notes/${e.slug}/`,
       mainEntityOfPage: `${SITE.url}/field-notes/${e.slug}/`,
       headline: e.title,
-      description: e.summary,
+      description: e.description ?? e.summary,
       datePublished: e.date,
       dateModified: e.updated ?? e.date,
       inLanguage: 'en',
       genre: e.kind,
-      image: e.image
-        ? {
-            '@type': 'ImageObject',
-            url: `${SITE.url}${e.image.src}`,
-            width: e.image.width,
-            height: e.image.height,
-            caption: e.image.alt,
-            creator: { '@id': PERSON_ID },
-            copyrightHolder: { '@id': PERSON_ID },
-            creditText: SITE.name,
-            copyrightNotice: `© ${e.date.slice(0, 4)} ${SITE.name}`,
-            license: `${SITE.url}/about/#photos`,
-            acquireLicensePage: `${SITE.url}/about/#photos`,
-          }
+      image: imagesOf(e.slug).length
+        ? imagesOf(e.slug)
         : `${SITE.url}/og/${e.slug}.png`,
+      ...(e.slug === 'things-that-make-me-feel-human'
+        ? { audio: RECORDING }
+        : {}),
       author: { '@id': PERSON_ID, name: SITE.name, url: SITE.url },
       isPartOf: { '@id': `${SITE.url}/field-notes/` },
-      ...(e.experiment
+      ...(e.experiment && !e.composed
         ? {
             hasPart: {
               '@type': 'WebApplication',

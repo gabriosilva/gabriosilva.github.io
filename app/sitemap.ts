@@ -1,24 +1,27 @@
 import type { MetadataRoute } from 'next';
-import { ENTRIES } from '@/content/field-notes';
+import { VISIBLE } from '@/content/field-notes';
+import { imagesOf } from '@/lib/seo';
 import { SITE } from '@/content/site';
 
 export const dynamic = 'force-static';
 
+/** When the pages themselves last changed in a way worth reading again. */
+const REVISED = '2026-12-29';
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Omit lastmod for pages without a known revision date.
   const page = (path: string, priority: number, lastModified?: string) => ({
     url: `${SITE.url}${path}`,
     priority,
     lastModified,
   });
   return [
-    page('/', 1),
-    page('/work/', 0.9),
-    page('/about/', 0.8),
-    page('/field-notes/', 0.7),
-    page('/experiments/', 0.5),
-    ...ENTRIES.filter((e) => !e.demo).map((e) =>
-      page(`/field-notes/${e.slug}/`, 0.5, e.updated ?? e.date),
-    ),
+    page('/', 1, REVISED),
+    page('/work/', 0.9, REVISED),
+    page('/about/', 0.8, REVISED),
+    page('/field-notes/', 0.7, REVISED),
+    ...VISIBLE.map((e) => ({
+      ...page(`/field-notes/${e.slug}/`, 0.6, e.updated ?? e.date),
+      images: imagesOf(e.slug).map((i) => i.url),
+    })),
   ];
 }

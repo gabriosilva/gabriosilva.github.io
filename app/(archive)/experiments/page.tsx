@@ -11,6 +11,7 @@ export const metadata: Metadata = pageMeta({
   description:
     'Interactive experiments by Gabrio Lina: a pulse network, a ball-and-ramp physics sketch, and small animated drawings of real engineering work.',
   path: '/experiments/',
+  noindex: true,
 });
 
 export default function ExperimentsPage() {
@@ -26,7 +27,9 @@ export default function ExperimentsPage() {
       <ul className="xp-index wide">
         {studies.map((e) => (
           <li key={e.slug}>
-            <Link href={`/field-notes/${e.slug}/`}>
+            <Link
+              href={`/${e.composed ? 'experiments' : 'field-notes'}/${e.slug}/`}
+            >
               <div className="art">
                 <CardArt art={e.art} />
               </div>

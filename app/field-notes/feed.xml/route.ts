@@ -1,4 +1,4 @@
-import { ENTRIES } from '@/content/field-notes';
+import { VISIBLE } from '@/content/field-notes';
 import { SITE } from '@/content/site';
 
 export const dynamic = 'force-static';
@@ -8,7 +8,7 @@ const esc = (s: string) =>
 
 /** RSS feed of the field notes, for feed readers and crawlers. */
 export function GET() {
-  const items = ENTRIES.filter((e) => !e.demo)
+  const items = VISIBLE
     .map((e) => {
       const url = `${SITE.url}/field-notes/${e.slug}/`;
       return `    <item>
