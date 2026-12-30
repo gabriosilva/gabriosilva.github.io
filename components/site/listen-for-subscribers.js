@@ -35,8 +35,8 @@ async function send(email) {
   if (!response.ok) throw new Error(`Subscribe: ${response.status}`);
 }
 
-// How long the thank you stays, enough for the last bird to be gone.
-const STAY = 4300;
+// How long the thank you stays, enough to read it and for the last bird to be gone.
+const STAY = 6000;
 
 async function onSubmit(event) {
   const form = event.target;
@@ -72,7 +72,8 @@ function thank(form, note) {
   email.type = 'text';
   email.value = 'Thank you!!';
   email.readOnly = true;
-  note.textContent = 'Until the next one.';
+  note.textContent =
+    'Until the next one. My hello might be hiding in Promotions.';
   setTimeout(async () => {
     const { height, marginTop, paddingTop } = getComputedStyle(form);
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
