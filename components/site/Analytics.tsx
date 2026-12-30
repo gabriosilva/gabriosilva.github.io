@@ -19,6 +19,7 @@ export default function Analytics() {
         if (cancelled || posthog.__loaded) return;
         posthog.init(KEY, {
           api_host: HOST,
+          ui_host: 'https://eu.posthog.com',
           person_profiles: 'identified_only',
           // The App Router changes pages without a reload; count those too.
           capture_pageview: 'history_change',
