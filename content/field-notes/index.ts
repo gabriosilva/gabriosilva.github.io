@@ -5,12 +5,16 @@
 // Examples to copy from live in EXAMPLES and only show up in development.
 // See WRITING.md for the blocks you can use inside an entry.
 
+import WRITTEN from './written.json';
+
 export type EntryKind =
   'Note' | 'Essay' | 'Study' | 'Visual' | 'Travel' | 'Spread' | 'Project';
 
 export type Entry = {
   slug: string;
   title: string;
+  /** The title with its emphasis, *like this*. */
+  marked?: string;
   date: string; // YYYY-MM-DD
   updated?: string; // YYYY-MM-DD of the last significant revision
   kind: EntryKind;
@@ -27,6 +31,8 @@ export type Entry = {
   experiment?: string;
   /** Has a page of its own in app/(site)/field-notes. */
   composed?: boolean;
+  /** Written on the writing desk (npm run write), as plain Markdown. */
+  written?: boolean;
   /** Still at its address, but not listed anywhere or offered to search. */
   hidden?: boolean;
 };
@@ -143,12 +149,21 @@ const EXAMPLES: Entry[] = SHOW_DEMOS
   : [];
 
 export const ENTRIES: Entry[] = [
+  ...(WRITTEN as Entry[]).map((e) => ({
+    ...e,
+    composed: true,
+    written: true,
+  })),
   ...PUBLISHED,
   ...EXAMPLES.map((e) => ({ ...e, demo: true })),
 ].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 
 /** What the site lists, and what search engines and feeds are told about. */
 export const VISIBLE = ENTRIES.filter((e) => !e.demo && !e.hidden);
+
+/** The note to read after this one: the one before it in time, then around. */
+export const after = (slug: string) =>
+  VISIBLE[(VISIBLE.findIndex((e) => e.slug === slug) + 1) % VISIBLE.length];
 
 export const getEntry = (slug: string) => ENTRIES.find((e) => e.slug === slug);
 

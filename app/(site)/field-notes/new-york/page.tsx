@@ -3,7 +3,7 @@ import Shell from '@/components/site/Shell';
 import Subscribe from '@/components/site/Subscribe';
 import { Heading, Next } from '@/components/site/notes';
 import { NEW_YORK } from '@/content/new-york';
-import { getEntry } from '@/content/field-notes';
+import { after, getEntry } from '@/content/field-notes';
 import { JsonLd, entryJsonLd, entryMeta } from '@/lib/seo';
 
 const entry = getEntry('new-york')!;
@@ -47,7 +47,7 @@ export default function Page() {
           </div>
         </article>
         <Subscribe from="new-york" />
-        <Next slug="things-that-make-me-feel-human" />
+        <Next slug={after(entry.slug).slug} />
       </Shell>
     </>
   );

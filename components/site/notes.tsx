@@ -12,7 +12,14 @@ const TITLES: Record<string, ReactNode> = {
   ),
 };
 
-export const titleOf = (entry: Entry) => TITLES[entry.slug] ?? entry.title;
+/** *Like this* becomes emphasis. */
+const emphasised = (title: string) =>
+  title
+    .split(/\*([^*]+)\*/)
+    .map((part, i) => (i % 2 ? <em key={i}>{part}</em> : part));
+
+export const titleOf = (entry: Entry) =>
+  TITLES[entry.slug] ?? (entry.marked ? emphasised(entry.marked) : entry.title);
 export const pathOf = (entry: Entry) => `/field-notes/${entry.slug}/`;
 
 export const When = ({ entry }: { entry: Entry }) => (

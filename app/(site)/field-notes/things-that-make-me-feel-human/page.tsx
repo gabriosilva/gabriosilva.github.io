@@ -3,7 +3,7 @@ import Shell from '@/components/site/Shell';
 import Subscribe from '@/components/site/Subscribe';
 import { Wheel } from '@/components/site/marks';
 import { Heading, Next, Print } from '@/components/site/notes';
-import { getEntry } from '@/content/field-notes';
+import { after, getEntry } from '@/content/field-notes';
 import { JsonLd, entryJsonLd, entryMeta } from '@/lib/seo';
 
 const entry = getEntry('things-that-make-me-feel-human')!;
@@ -75,7 +75,7 @@ export default function Page() {
           </section>
         </article>
         <Subscribe from="human" />
-        <Next slug="new-york" />
+        <Next slug={after(entry.slug).slug} />
       </Shell>
     </>
   );

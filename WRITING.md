@@ -1,6 +1,26 @@
 # Writing field notes
 
-Every field note is one MDX file: Markdown, plus a few building blocks you can drop between paragraphs. Nothing needs importing.
+## The writing desk
+
+```sh
+npm run write
+```
+
+This opens a page on this computer for writing notes, with the real page beside them. Everything is saved while you type.
+
+- **Drafts** live outside this repository, which is public, in `../field-notes-drafts`. That folder has a git history of its own that stays on this computer.
+- **The text** is Markdown. `*Stars*` around a word in the title emphasise it. Paste, drop or pick photographs: they are resized, and what a phone writes into them, such as where they were taken, is left behind. Photographs on lines next to each other are shown side by side, and the words in `![…](photo.jpg)` are the caption.
+- **Publish** builds the whole site first, then commits only that note and pushes it. If anything fails, the folder goes back to how it was. It won’t start while there are other unpublished changes here.
+- **A published note** can be opened again from the list on the left, and published again.
+- Nobody is emailed. That is sent separately, from PostHog.
+
+A published note is `content/field-notes/written/<slug>.md`, its photographs, a line in `content/field-notes/written.json` and a small page in `app/(site)/field-notes/<slug>/`. The desk is in `desk/` and `app/(desk)/`; its files end in `.dev.ts` or `.dev.tsx`, which a published build ignores.
+
+The rest of this page is for notes with working parts, which are written in code.
+
+## Notes with working parts
+
+Each of these is one MDX file: Markdown, plus a few building blocks you can drop between paragraphs. Nothing needs importing.
 
 ## Add an entry
 

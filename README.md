@@ -7,6 +7,7 @@ Built with Next.js (static export), MDX and Motion. Published to GitHub Pages fr
 ```sh
 npm install
 npm run dev      # http://localhost:3000
+npm run write    # the writing desk, for field notes
 npm run build    # static site in out/
 npm start        # serve out/ locally
 npm run deploy   # build and publish to the gh-pages branch

@@ -1294,3 +1294,95 @@ footer a {
     row-gap: 6px;
   }
 }
+/* A note that is mostly writing. The text starts where the titles do in the list. */
+.written h1 {
+  max-width: 11em;
+  font-size: clamp(49px, 6.4vw, 94px);
+}
+.written .text {
+  max-width: 770px;
+  margin: 52px 0 0 22%;
+}
+.written .text > :first-child {
+  margin-top: 0;
+}
+.written .text p {
+  max-width: 32em;
+  line-height: 1.46;
+}
+.written .text a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.written h2 {
+  margin: 1.7em 0 0.5em;
+  font-size: 36px;
+}
+.written h3 {
+  margin: 1.6em 0 0.4em;
+}
+.written :is(ul, ol) {
+  max-width: 32em;
+  padding-left: 1.1em;
+}
+.written blockquote {
+  margin: 1.5em 0;
+  font-size: 1.25em;
+  font-style: italic;
+}
+.written blockquote em {
+  font-style: normal;
+}
+.written hr {
+  width: 72px;
+  margin: 2.6em 0;
+  border: 0;
+  border-top: 1px solid var(--ink);
+}
+.written code {
+  font-size: 0.82em;
+}
+.written pre {
+  overflow-x: auto;
+}
+.photos {
+  margin: 44px 0;
+}
+.photos.several {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 34px 7%;
+  align-items: start;
+}
+.photos.several figure:nth-child(even) {
+  margin-top: 64px;
+}
+.photos:not(.several) .tall img {
+  width: auto;
+  max-height: 760px;
+}
+.photos figcaption {
+  margin-top: 12px;
+  font-size: 19px;
+}
+@media (max-width: 735px) {
+  .written .text {
+    margin: 30px 0 0;
+  }
+  .written h2 {
+    font-size: 29px;
+  }
+  .photos {
+    margin: 34px 0;
+  }
+  .photos.several {
+    gap: 20px 5%;
+  }
+  .photos.several figure:nth-child(even) {
+    margin-top: 32px;
+  }
+  .photos figcaption {
+    font-size: 17px;
+  }
+}

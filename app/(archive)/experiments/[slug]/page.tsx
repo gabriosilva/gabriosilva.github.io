@@ -12,7 +12,9 @@ type Params = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return ENTRIES.filter((e) => e.composed).map((e) => ({ slug: e.slug }));
+  return ENTRIES.filter((e) => e.composed && !e.written).map((e) => ({
+    slug: e.slug,
+  }));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
