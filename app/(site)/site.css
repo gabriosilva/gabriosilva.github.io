@@ -125,12 +125,6 @@ p {
   text-wrap: pretty;
   margin: 1em 0;
 }
-/* Safari evens out the lines of a paragraph by leaving the right side empty. */
-@supports (font: -apple-system-body) {
-  p {
-    text-wrap: wrap;
-  }
-}
 small,
 nav,
 footer,
@@ -1456,5 +1450,13 @@ footer a {
 @media (min-width: 736px) {
   .written .text > p:not(.lines) {
     text-align: justify;
+    text-wrap: wrap;
+  }
+}
+/* On a phone each line ends at a small pause, which leaves room on the right.
+   A little on the left keeps the words in the middle, like the drawings. */
+@media (max-width: 735px) {
+  .written .text > :not(canvas, .stay, .photos, .lines) {
+    margin-left: 6.5%;
   }
 }
