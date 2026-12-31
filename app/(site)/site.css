@@ -125,6 +125,12 @@ p {
   text-wrap: pretty;
   margin: 1em 0;
 }
+/* Safari evens out the lines of a paragraph by leaving the right side empty. */
+@supports (font: -apple-system-body) {
+  p {
+    text-wrap: wrap;
+  }
+}
 small,
 nav,
 footer,
@@ -1445,4 +1451,10 @@ footer a {
 }
 .written .lines {
   text-align: center;
+}
+/* Straight on both sides, like the old books, where the lines are long enough. */
+@media (min-width: 736px) {
+  .written .text > p:not(.lines) {
+    text-align: justify;
+  }
 }

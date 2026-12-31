@@ -26,6 +26,10 @@ const typeset = () => (tree: Node) => {
         child.value = curly(child.value ?? '', i === 0);
       else look(child);
     });
+    // A short last word takes the one before it along to the next line.
+    const last = node.children?.at(-1);
+    if (node.type === 'paragraph' && last?.type === 'text')
+      last.value = last.value?.replace(/ (\S{1,7})$/, '\u00a0$1');
   })(tree);
 };
 
