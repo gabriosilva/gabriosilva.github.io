@@ -172,6 +172,8 @@ const newYork =
   person(262);
 
 /** By the name of the picture. The street is for any note without its own. */
+// A note with drawings of its own can bring them along: the picture for
+// limited-by-our-own-ambition was made with components/site/engravings.js.
 export const NOTES = {
   street,
   'things-that-make-me-feel-human': human,
