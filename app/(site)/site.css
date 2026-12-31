@@ -2,11 +2,13 @@
 @font-face {
   font-family: N;
   src: url(/fonts/roman.woff2);
+  font-display: swap;
   font-weight: 100 900;
 }
 @font-face {
   font-family: N;
   src: url(/fonts/italic.woff2);
+  font-display: swap;
   font-style: italic;
   font-weight: 100 900;
 }
@@ -1300,8 +1302,14 @@ footer a {
   font-size: clamp(49px, 6.4vw, 94px);
 }
 .written .text {
+  margin-top: 52px;
+}
+.written .text > :not(canvas, .stay) {
   max-width: 770px;
-  margin: 52px 0 0 22%;
+  margin-left: 22%;
+}
+.written .text > :is(p, ul, ol):not(canvas, .stay) {
+  max-width: 32em;
 }
 .written .text > :first-child {
   margin-top: 0;
@@ -1368,7 +1376,10 @@ footer a {
 }
 @media (max-width: 735px) {
   .written .text {
-    margin: 30px 0 0;
+    margin-top: 30px;
+  }
+  .written .text > :not(canvas, .stay) {
+    margin-left: 0;
   }
   .written h2 {
     font-size: 29px;
@@ -1385,4 +1396,53 @@ footer a {
   .photos figcaption {
     font-size: 17px;
   }
+}
+/* The engravings go from one side of the screen to the other. See engravings.js. */
+.written canvas {
+  --tall: 560px;
+  display: block;
+  width: 100vw;
+  height: var(--tall);
+  margin: 46px 0 54px calc(50% - 50vw);
+  pointer-events: none;
+}
+.written [data-engraving='rooted'] {
+  --tall: 830px;
+}
+.written [data-engraving='open'] {
+  --tall: 720px;
+}
+.written .stay {
+  --tall: 820px;
+  height: calc(var(--tall) + 150vh);
+  margin: 46px 0 54px;
+}
+.written .stay canvas {
+  --tall: inherit;
+  position: sticky;
+  top: calc(50vh - var(--tall) / 2);
+  margin-block: 0;
+}
+@media (max-width: 699px) {
+  .written canvas {
+    --tall: 430px;
+    margin-block: 26px 34px;
+  }
+  .written [data-engraving='rooted'] {
+    --tall: 580px;
+  }
+  .written [data-engraving='open'] {
+    --tall: 470px;
+  }
+  .written .stay {
+    --tall: 600px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .written .stay {
+    height: var(--tall);
+  }
+}
+.written .lines {
+  text-align: center;
 }

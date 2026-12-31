@@ -103,6 +103,9 @@ async function go(id: string) {
     ...(before && today > draft.date ? { updated: today } : {}),
     kind: draft.kind,
     summary: curly(draft.summary.trim()),
+    ...(draft.description?.trim()
+      ? { description: curly(draft.description.trim()) }
+      : {}),
     ...(cover
       ? {
           image: {

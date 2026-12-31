@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import Engravings from '@/components/site/EngravingsStart';
 import { NoteText } from '@/components/site/WrittenNote';
 import Shell from '@/components/site/Shell';
 import { getDraft } from '@/desk/store';
@@ -16,6 +17,7 @@ export default async function Preview({
   const draft = await getDraft((await params).id).catch(() => notFound());
   return (
     <Shell>
+      <Engravings />
       <NoteText
         entry={{
           slug: draft.slug || 'draft',

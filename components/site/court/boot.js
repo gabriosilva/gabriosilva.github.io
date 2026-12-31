@@ -20,7 +20,7 @@ export async function boot() {
     [...ORDER, ...NOTE_KEYS]
       .filter((key) => key !== here)
       .map(async (key) => {
-        const response = await fetch(PATHS[key]);
+        const response = await fetch(PATHS[key], { priority: 'low' });
         if (!response.ok) throw new Error(`${PATHS[key]}: ${response.status}`);
         const html = new DOMParser().parseFromString(
           await response.text(),

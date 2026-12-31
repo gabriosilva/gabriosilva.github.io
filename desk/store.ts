@@ -79,7 +79,15 @@ async function put(path: string, data: string) {
   await rename(`${path}.new`, path);
 }
 
-const FIELDS = ['title', 'summary', 'kind', 'date', 'slug', 'cover'] as const;
+const FIELDS = [
+  'title',
+  'summary',
+  'description',
+  'kind',
+  'date',
+  'slug',
+  'cover',
+] as const;
 
 export async function saveDraft(id: string, changes: Partial<Draft>) {
   const { text, ...note } = await getDraft(id);
@@ -146,6 +154,7 @@ export async function reopen(slug: string) {
     title: entry.marked ?? entry.title,
     text: await readFile(`${at}.md`, 'utf8'),
     summary: entry.summary,
+    description: entry.description ?? '',
     kind: entry.kind,
     date: entry.date,
     slug,

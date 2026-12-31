@@ -594,13 +594,26 @@ export default function Desk() {
                   {draft.live ? 'Update the note?' : 'Publish it?'}
                 </h2>
                 <label>
-                  One line about it, for search and shared links
+                  One line about it, for the list and shared links
                   <textarea
                     rows={2}
                     autoFocus
                     value={draft.summary}
                     onChange={(e) =>
                       change({ summary: e.target.value.replace(/\n/g, ' ') })
+                    }
+                  />
+                </label>
+                <label>
+                  A little more, for search results (optional)
+                  <textarea
+                    rows={3}
+                    maxLength={200}
+                    value={draft.description ?? ''}
+                    onChange={(e) =>
+                      change({
+                        description: e.target.value.replace(/\n/g, ' '),
+                      })
                     }
                   />
                 </label>

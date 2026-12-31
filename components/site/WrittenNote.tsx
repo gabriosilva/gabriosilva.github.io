@@ -13,6 +13,9 @@ import { JsonLd, entryJsonLd } from '@/lib/seo';
 /** Width and height of every photograph in a note, by file name. */
 export type Photos = Record<string, [number, number]>;
 
+/** ![](engraving:many) is one of the drawings in engravings.js. */
+const ENGRAVING = 'engraving:';
+
 type Node = { type: string; value?: string; children?: Node[] };
 
 /** Straight quotes become curly ones, except in code. */
@@ -37,6 +40,16 @@ function parts(photos: Photos, at: string) {
     alt?: string;
     title?: string;
   }) => {
+    if (src.startsWith(ENGRAVING)) {
+      const name = src.slice(ENGRAVING.length);
+      const drawing = <canvas data-engraving={name} aria-hidden="true" />;
+      // The last one waits on the screen while it happens.
+      return name === 'flight' ? (
+        <div className="stay">{drawing}</div>
+      ) : (
+        drawing
+      );
+    }
     const [width, height] = photos[src] ?? [];
     if (!width) return null;
     const large = src.replace(/(\.\w+)$/, '-large$1');
@@ -68,10 +81,19 @@ function parts(photos: Photos, at: string) {
     );
     const pictures =
       all.length > 0 && all.every((c) => isValidElement(c) && c.type === Photo);
+    // Lines somebody broke by hand are set in the middle, one under the other.
+    const broken = all.some((c) => isValidElement(c) && c.type === 'br');
+    const first = all[0];
+    if (
+      pictures &&
+      isValidElement<{ src: string }>(first) &&
+      first.props.src.startsWith(ENGRAVING)
+    )
+      return <>{all}</>;
     return pictures ? (
       <div className={all.length > 1 ? 'photos several' : 'photos'}>{all}</div>
     ) : (
-      <p>{children}</p>
+      <p className={broken ? 'lines' : undefined}>{children}</p>
     );
   };
   return { img: Photo, p: Paragraph };

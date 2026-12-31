@@ -89,6 +89,7 @@ const WEBSITE_ID = `${SITE.url}/#website`;
 export function pageMeta({
   title,
   description,
+  shareDescription = description,
   path,
   type = 'website',
   publishedTime,
@@ -99,6 +100,8 @@ export function pageMeta({
 }: {
   title: string;
   description: string;
+  /** For shared links, where there is less room. */
+  shareDescription?: string;
   path: string;
   type?: 'website' | 'article' | 'profile';
   publishedTime?: string;
@@ -137,14 +140,14 @@ export function pageMeta({
       siteName: SITE.name,
       locale: 'en_GB',
       title: shareTitle,
-      description,
+      description: shareDescription,
       url: path,
       images: [shareImage],
     },
     twitter: {
       card: 'summary_large_image',
       title: shareTitle,
-      description,
+      description: shareDescription,
       images: [shareImage.url],
     },
   };
@@ -158,21 +161,28 @@ const CREDIT = {
   acquireLicensePage: `${SITE.url}/about/#photos`,
 };
 
-export const entryMeta = (entry: Entry) =>
-  pageMeta({
+/** Midnight in São Paulo, so that no reader's time zone moves the day. */
+const day = (date: string) => `${date}T00:00:00-03:00`;
+
+export const entryMeta = (entry: Entry): Metadata => ({
+  ...pageMeta({
     title: entry.title,
     description: entry.description ?? entry.summary,
+    shareDescription: entry.summary,
     path: `/field-notes/${entry.slug}/`,
     type: 'article',
-    publishedTime: entry.date,
-    modifiedTime: entry.updated,
+    publishedTime: day(entry.date),
+    modifiedTime: entry.updated && day(entry.updated),
     image: {
       url: `/og/${entry.slug}.png`,
       width: 1200,
       height: 630,
       alt: entry.image?.alt ?? entry.title,
     },
-  });
+  }),
+  // The site's own are about work, not about this.
+  keywords: null,
+});
 
 /** The photographs in an entry, with what an image search needs to credit them. */
 export const imagesOf = (slug: string) =>
@@ -352,7 +362,7 @@ export const fieldNotesJsonLd = (entries: Entry[]) =>
           '@type': 'BlogPosting',
           headline: e.title,
           url: `${SITE.url}/field-notes/${e.slug}/`,
-          datePublished: e.date,
+          datePublished: day(e.date),
         })),
     },
     breadcrumbs([{ name: 'Field notes', path: '/field-notes/' }]),
@@ -367,8 +377,8 @@ export const entryJsonLd = (e: Entry) =>
       mainEntityOfPage: `${SITE.url}/field-notes/${e.slug}/`,
       headline: e.title,
       description: e.description ?? e.summary,
-      datePublished: e.date,
-      dateModified: e.updated ?? e.date,
+      datePublished: day(e.date),
+      dateModified: day(e.updated ?? e.date),
       inLanguage: 'en',
       genre: e.kind,
       image: imagesOf(e.slug).length

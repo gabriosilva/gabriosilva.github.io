@@ -15,6 +15,8 @@ export type Draft = {
   title: string;
   text: string;
   summary: string;
+  /** For search results, when the summary says too little on its own. */
+  description?: string;
   kind: EntryKind;
   /** YYYY-MM-DD */
   date: string;
